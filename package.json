@@ -1,0 +1,12 @@
+{
+  "name": "fair-med-sdg-2026",
+  "version": "2.0.0",
+  "description": "FAIR MED — Healthcare Without Disaster Pricing (SDG Innovation Challenge 2026 Educational Prototype)",
+  "private": true,
+  "scripts": {
+    "test": "node tests/qa-audit.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

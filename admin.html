@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAIR MED — Admin Operations Dashboard</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            fm: {
+              white: '#FFFFFF',
+              black: '#111111',
+              ink: '#1E2321',
+              muted: '#555A57',
+              subtle: '#7D8580',
+              emerald: '#00C878',
+              emeraldDark: '#00A362',
+              emeraldDeep: '#007E4B',
+              emeraldSoft: '#EBFBF4',
+              emeraldBorder: '#B7EED7',
+              surface: '#F6F8F7',
+              surfaceAlt: '#EAEFEC',
+              border: '#E2E8E5',
+              danger: '#C93A3A',
+              dangerSoft: '#FDF2F2',
+            }
+          },
+          boxShadow: {
+            'card': '0 10px 30px -12px rgba(17, 17, 17, 0.06), 0 2px 8px -2px rgba(17, 17, 17, 0.03)',
+            'emerald-glow': '0 14px 36px -10px rgba(0, 200, 120, 0.30), 0 4px 12px -2px rgba(0, 200, 120, 0.16)',
+            'soft-xl': '0 25px 60px -15px rgba(17, 17, 17, 0.10)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="bg-fm-surface text-fm-black min-h-screen">
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-40 bg-white/92 backdrop-blur-xl border-b border-fm-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="w-10 h-10 rounded-2xl bg-fm-black flex items-center justify-center hover:bg-fm-emerald transition-colors" aria-label="Back to Storefront">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="3" width="18" height="18" rx="6" stroke="#00C878" stroke-width="1.8" />
+            <path d="M12 7.5V16.5M7.5 12H16.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" />
+          </svg>
+        </a>
+        <div>
+          <span class="font-display font-extrabold text-lg text-fm-black leading-none block">
+            FAIR <span class="text-fm-emerald">MED</span> <span class="text-xs font-bold text-fm-muted ml-1">Admin</span>
+          </span>
+          <span class="text-[10px] font-semibold uppercase tracking-[0.14em] text-fm-muted">Supabase RLS-Protected Operations</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <a href="index.html" class="px-3.5 py-2 rounded-xl border border-fm-border bg-white hover:border-fm-emerald text-xs font-bold text-fm-ink transition-colors">
+          ← Storefront
+        </a>
+        <button id="admin-refresh-btn" type="button" class="hidden px-3.5 py-2 rounded-xl bg-fm-surface border border-fm-border hover:border-fm-emerald text-xs font-bold text-fm-ink transition-colors">
+          Refresh DB
+        </button>
+        <button id="admin-signout-btn" type="button" class="hidden px-3.5 py-2 rounded-xl bg-fm-black text-white hover:bg-fm-danger text-xs font-bold transition-colors">
+          Sign Out
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+
+    <!-- =================================================================== -->
+    <!-- 1. SECURE AUTHENTICATION GATE                                       -->
+    <!-- =================================================================== -->
+    <section id="admin-auth-gate" class="max-w-md mx-auto my-8 bg-white rounded-[28px] p-7 sm:p-8 border border-fm-border shadow-soft-xl">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-fm-emeraldSoft border border-fm-emeraldBorder text-[11px] font-bold uppercase tracking-wider text-fm-emeraldDark mb-4">
+        <span class="w-2 h-2 rounded-full bg-fm-emerald"></span>
+        Protected Admin Access
+      </div>
+      <h1 class="font-display font-extrabold text-2xl text-fm-black">Sign In to FAIR MED Admin</h1>
+      <p class="mt-2 text-xs sm:text-sm text-fm-muted leading-relaxed">
+        Admin writes are strictly enforced by Supabase Row Level Security (`public.admin_users`). No hardcoded passwords or service-role keys exist in frontend code.
+      </p>
+
+      <form id="admin-login-form" class="mt-6 space-y-4">
+        <div>
+          <label for="admin-email" class="block text-xs font-bold uppercase tracking-wider text-fm-muted mb-1.5">Admin Email</label>
+          <input id="admin-email" type="email" required placeholder="admin@example.com" class="w-full px-4 py-3 rounded-xl bg-fm-surface border border-fm-border text-sm text-fm-black focus:bg-white focus:border-fm-emerald" />
+        </div>
+        <div>
+          <label for="admin-password" class="block text-xs font-bold uppercase tracking-wider text-fm-muted mb-1.5">Password</label>
+          <input id="admin-password" type="password" required placeholder="••••••••" class="w-full px-4 py-3 rounded-xl bg-fm-surface border border-fm-border text-sm text-fm-black focus:bg-white focus:border-fm-emerald" />
+        </div>
+        <button id="admin-login-submit" type="submit" class="w-full py-3.5 rounded-2xl bg-fm-emerald text-white font-display font-extrabold text-sm btn-emerald shadow-emerald-glow">
+          Sign In with Email
+        </button>
+      </form>
+
+      <div class="my-4 flex items-center gap-3 text-xs text-fm-subtle">
+        <span class="flex-1 h-px bg-fm-border"></span>
+        <span>or</span>
+        <span class="flex-1 h-px bg-fm-border"></span>
+      </div>
+
+      <button id="admin-google-btn" type="button" class="w-full py-3 rounded-2xl border-2 border-fm-border bg-white hover:border-fm-black text-sm font-bold text-fm-black transition-colors">
+        Continue with Google OAuth
+      </button>
+
+      <div id="admin-auth-error" class="hidden mt-4 p-3.5 rounded-xl bg-fm-dangerSoft text-fm-danger text-xs font-semibold leading-relaxed"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 2. UNAUTHORIZED SIGNED-IN USER SCREEN                               -->
+    <!-- =================================================================== -->
+    <section id="admin-denied-panel" class="hidden max-w-xl mx-auto my-8 bg-white rounded-[28px] p-7 sm:p-8 border border-fm-danger/40 shadow-soft-xl">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-fm-dangerSoft text-fm-danger text-xs font-bold mb-3">Access Denied · Not an Admin</div>
+      <h2 class="font-display font-extrabold text-2xl text-fm-black">Your Account Is Not in `admin_users`</h2>
+      <p id="admin-denied-email" class="mt-2 text-sm text-fm-muted"></p>
+      <p class="mt-3 text-xs text-fm-ink leading-relaxed">
+        Supabase RLS blocks unauthorized users from reading admin orders or modifying catalogue stock, prices, or Disaster Mode. To grant yourself admin access, run this query in your Supabase Dashboard → SQL Editor:
+      </p>
+      <pre id="admin-promote-sql" class="mt-3 p-4 rounded-xl bg-fm-black text-fm-emerald text-xs overflow-x-auto"></pre>
+      <div class="mt-5 flex flex-wrap gap-3">
+        <button id="admin-recheck-btn" type="button" class="px-5 py-2.5 rounded-xl bg-fm-emerald text-white text-xs font-bold">Re-check Admin Status</button>
+        <button id="admin-denied-signout" type="button" class="px-5 py-2.5 rounded-xl bg-fm-surface border border-fm-border text-fm-black text-xs font-bold">Sign Out</button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 3. LIVE DATABASE-BACKED ADMIN DASHBOARD                             -->
+    <!-- =================================================================== -->
+    <div id="admin-dashboard-main" class="hidden space-y-8">
+
+      <!-- Admin Identity Strip -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-fm-black">Operations Control Center</h1>
+          <p id="admin-user-banner" class="text-xs sm:text-sm text-fm-muted mt-0.5">All metrics below are computed live from Supabase PostgreSQL.</p>
+        </div>
+        <span id="admin-last-sync" class="text-xs font-semibold text-fm-muted bg-white px-3.5 py-2 rounded-xl border border-fm-border self-start sm:self-auto">
+          Synced: —
+        </span>
+      </div>
+
+      <!-- 4 Live KPI Cards (Zero Hardcoded Stats) -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-[22px] p-5 border border-fm-border shadow-card">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-fm-muted">Total Demo Orders</span>
+          <div id="kpi-total-orders" class="font-display font-extrabold text-3xl text-fm-black mt-2">0</div>
+          <span class="text-xs text-fm-muted">Saved in `orders`</span>
+        </div>
+        <div class="bg-white rounded-[22px] p-5 border border-fm-border shadow-card">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-fm-muted">Pending Orders</span>
+          <div id="kpi-pending-orders" class="font-display font-extrabold text-3xl text-fm-emerald mt-2">0</div>
+          <span class="text-xs text-fm-muted">Confirmed / Processing / Dispatched</span>
+        </div>
+        <div class="bg-white rounded-[22px] p-5 border border-fm-border shadow-card">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-fm-muted">Catalogue Items</span>
+          <div id="kpi-total-products" class="font-display font-extrabold text-3xl text-fm-black mt-2">0</div>
+          <span class="text-xs text-fm-muted">Target: 50 Unique Entries</span>
+        </div>
+        <div class="bg-white rounded-[22px] p-5 border border-fm-border shadow-card">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-fm-muted">Low-Stock Alerts</span>
+          <div id="kpi-low-stock" class="font-display font-extrabold text-3xl text-fm-danger mt-2">0</div>
+          <span id="kpi-threshold-label" class="text-xs text-fm-muted">Threshold: ≤ 5 units</span>
+        </div>
+      </div>
+
+      <!-- DISASTER MODE & LOW-STOCK THRESHOLD PANEL -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 bg-white rounded-[26px] p-6 border border-fm-border shadow-card">
+          <div class="flex items-center justify-between gap-3 pb-4 border-b border-fm-border mb-5">
+            <div>
+              <h2 class="font-display font-extrabold text-lg text-fm-black">Disaster Mode &amp; Verification Controls</h2>
+              <p class="text-xs text-fm-muted">Admin-only control persisted in `disaster_settings`. Do not claim an event is officially verified without reliable evidence.</p>
+            </div>
+            <label class="fm-switch relative inline-flex items-center cursor-pointer flex-shrink-0" aria-label="Toggle Disaster Mode">
+              <input id="adm-disaster-active" type="checkbox" class="sr-only" />
+              <div class="fm-switch-track w-12 h-7 bg-fm-border rounded-full p-1 transition-colors flex items-center">
+                <div class="fm-switch-thumb w-5 h-5 bg-white rounded-full shadow-sm transition-transform"></div>
+              </div>
+            </label>
+          </div>
+
+          <form id="disaster-settings-form" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="adm-event-name" class="block text-xs font-bold uppercase tracking-wider text-fm-muted mb-1">Event Name</label>
+                <input id="adm-event-name" type="text" placeholder="e.g., Cyclone Dana Relief Drill (Demo)" class="w-full px-3.5 py-2.5 rounded-xl bg-fm-surface border border-fm-border text-sm text-fm-black focus:bg-white focus:border-fm-emerald" />
+              </div>
+              <div>
+                <label for="adm-affected-location" class="block text-xs font-bold uppercase tracking-wider text-fm-muted mb-1">Affected Location</label>
+                <input id="adm-affected-location" type="text" placeholder="e.g., Coastal Odisha / Jharkhand Demo Zone" class="w-full px-3.5 py-2.5 rounded-xl bg-fm-surface border border-fm-border text-sm text-fm-black focus:bg-white focus:border-fm-emerald" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="adm-verification-source" class="block text-xs font-bold uppercase tracking-wider text-fm-muted mb-1">Verification Source</label>
+                <input id="adm-verification-source" type="text" placeholder="e.g., IMD Bulletin / NDMA / Prototype Drill" class="w-full px-3.5 py-2.5 rounded-xl bg-fm-surface border border-fm-border text-sm text-fm-black focus:bg-white focus:border-fm-emerald" />
+              </div>
+              <div>
+                <label for="adm-verified-at" class="block text-xs font-bold uppercase tracking-wider text-fm-muted mb-1">Verification Timestamp</label>
+                <input id="adm-verified-at" type="datetime-local" class="w-full px-3.5 py-2.5 rounded-xl bg-fm-surface border border-fm-border text-sm text-fm-black focus:bg-white focus:border-fm-emerald" />
+              </div>
+            </div>
+
+            <div class="pt-2 border-t border-fm-border flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div class="w-full sm:w-56">
+                <label for="adm-low-stock-threshold" class="block text-xs font-bold uppercase tracking-wider text-fm-muted mb-1">Low-Stock Alert Threshold</label>
+                <input id="adm-low-stock-threshold" type="number" min="0" max="500" value="5" class="w-full px-3.5 py-2.5 rounded-xl bg-fm-surface border border-fm-border text-sm font-bold text-fm-black focus:bg-white focus:border-fm-emerald" />
+              </div>
+              <button type="submit" class="px-6 py-3 rounded-xl bg-fm-emerald text-white font-display font-bold text-sm btn-emerald shadow-emerald-glow">
+                Save Settings to Supabase
+              </button>
+            </div>
+            <p id="disaster-form-msg" class="hidden text-xs font-semibold"></p>
+          </form>
+        </div>
+
+        <!-- LOW-STOCK ALERTS LIST -->
+        <div class="lg:col-span-5 bg-white rounded-[26px] p-6 border border-fm-border shadow-card flex flex-col">
+          <div class="flex items-center justify-between gap-2 pb-4 border-b border-fm-border mb-4">
+            <div>
+              <h2 class="font-display font-extrabold text-lg text-fm-black">Low-Stock Alerts</h2>
+              <p class="text-xs text-fm-muted">Permitted demo supplies at or below threshold</p>
+            </div>
+            <span id="low-stock-pill" class="px-2.5 py-1 rounded-full bg-fm-dangerSoft text-fm-danger text-xs font-extrabold">0 Alerts</span>
+          </div>
+          <div id="low-stock-list" class="space-y-2.5 flex-1 overflow-y-auto max-h-72"></div>
+        </div>
+      </section>
+
+      <!-- ORDER STATUS TRACKING TABLE -->
+      <section class="bg-white rounded-[26px] p-6 border border-fm-border shadow-card">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-fm-border mb-4">
+          <div>
+            <h2 class="font-display font-extrabold text-lg text-fm-black">Demo Orders &amp; Status Workflow</h2>
+            <p class="text-xs text-fm-muted">Update status: Confirmed → Processing → Dispatched → Delivered (persisted in Supabase `orders`)</p>
+          </div>
+          <select id="adm-order-filter" class="px-3.5 py-2 rounded-xl bg-fm-surface border border-fm-border text-xs font-bold text-fm-black">
+            <option value="all">All Statuses</option>
+            <option value="Confirmed">Confirmed</option>
+            <option value="Processing">Processing</option>
+            <option value="Dispatched">Dispatched</option>
+            <option value="Delivered">Delivered</option>
+          </select>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-fm-surface border-b border-fm-border text-[11px] uppercase tracking-wider text-fm-muted">
+                <th class="py-3 px-3 font-bold">Order Code</th>
+                <th class="py-3 px-3 font-bold">Recipient</th>
+                <th class="py-3 px-3 font-bold">Items</th>
+                <th class="py-3 px-3 font-bold text-right">Demo Total</th>
+                <th class="py-3 px-3 font-bold">Status</th>
+              </tr>
+            </thead>
+            <tbody id="adm-orders-tbody" class="divide-y divide-fm-border/70"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 50-ITEM STOCK & PRE-DISASTER PRICE MANAGER -->
+      <section class="bg-white rounded-[26px] p-6 border border-fm-border shadow-card">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-fm-border mb-4">
+          <div>
+            <h2 class="font-display font-extrabold text-lg text-fm-black">50-Item Inventory &amp; Pre-Disaster Price Records</h2>
+            <p class="text-xs text-fm-muted">Manage demo stock quantities, current demo prices, and pre-disaster reference prices in Supabase `products`.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="adm-product-search" type="text" placeholder="Search 50 items by name or SKU..." class="px-3.5 py-2 rounded-xl bg-fm-surface border border-fm-border text-xs text-fm-black focus:bg-white focus:border-fm-emerald" />
+            <select id="adm-product-type" class="px-3 py-2 rounded-xl bg-fm-surface border border-fm-border text-xs font-bold text-fm-black">
+              <option value="all">All (50)</option>
+              <option value="supply">Orderable Supplies (30)</option>
+              <option value="medicine_demo">Demo-Only Medicines (20)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-fm-surface border-b border-fm-border text-[11px] uppercase tracking-wider text-fm-muted">
+                <th class="py-3 px-3 font-bold">SKU / Product</th>
+                <th class="py-3 px-2 font-bold">Type</th>
+                <th class="py-3 px-2 font-bold text-right">Demo Stock</th>
+                <th class="py-3 px-2 font-bold text-right">Pre-Disaster (₹)</th>
+                <th class="py-3 px-2 font-bold text-right">Demo Price (₹)</th>
+                <th class="py-3 px-3 font-bold text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="adm-products-tbody" class="divide-y divide-fm-border/70"></tbody>
+          </table>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <div id="fm-toast" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 z-50 toast-exit transition-all duration-300 px-5 py-3 rounded-full bg-fm-black text-white text-xs sm:text-sm font-semibold shadow-soft-xl border border-fm-emerald/40 flex items-center gap-2.5 max-w-[92vw]">
+    <span class="w-2.5 h-2.5 rounded-full bg-fm-emerald flex-shrink-0"></span>
+    <span id="fm-toast-text">Updated</span>
+  </div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/catalog-data.js"></script>
+  <script src="assets/js/supabase-client.js"></script>
+  <script src="assets/js/admin.js"></script>
+</body>
+</html>

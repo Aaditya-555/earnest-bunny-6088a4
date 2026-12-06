@@ -1,0 +1,215 @@
+:root {
+  --fm-white: #FFFFFF;
+  --fm-black: #111111;
+  --fm-emerald: #00C878;
+  --fm-emerald-dark: #00A362;
+  --fm-surface: #F6F8F7;
+  --fm-border: #E2E8E5;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: rgba(0, 200, 120, 0.16);
+}
+
+html, body {
+  background-color: #FFFFFF;
+  color: #111111;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+}
+
+/* Architectural Hero Grid & Subtle Emerald Radiance */
+.hero-grid-bg {
+  background-image:
+    radial-gradient(circle at 76% 32%, rgba(0, 200, 120, 0.11) 0%, rgba(255, 255, 255, 0) 54%),
+    radial-gradient(circle at 16% 84%, rgba(0, 200, 120, 0.06) 0%, rgba(255, 255, 255, 0) 44%),
+    linear-gradient(to right, rgba(17, 17, 17, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 17, 17, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+}
+
+/* Scroll Reveal Animations */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1), transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Card Stagger & Hover 3D Tilt */
+.med-card {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+  transform-style: preserve-3d;
+}
+@keyframes cardPopIn {
+  from { opacity: 0; transform: translateY(14px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.card-animate-in {
+  animation: cardPopIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Button Micro-interactions */
+.btn-emerald {
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, box-shadow 0.25s ease;
+}
+.btn-emerald:hover {
+  transform: translateY(-2px);
+  background-color: #00A362;
+  box-shadow: 0 14px 28px -8px rgba(0, 200, 120, 0.42);
+}
+.btn-emerald:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn-dark-outline {
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.btn-dark-outline:hover {
+  transform: translateY(-2px);
+  background-color: #111111;
+  color: #FFFFFF;
+  border-color: #111111;
+}
+.btn-dark-outline:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Bento Card Hover Effects */
+.bento-card {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.3s ease;
+}
+.bento-card:hover {
+  transform: translateY(-5px);
+  border-color: #00C878;
+  box-shadow: 0 22px 44px -16px rgba(17, 17, 17, 0.08), 0 8px 20px -6px rgba(0, 200, 120, 0.14);
+}
+.bento-card .icon-shell {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease, color 0.3s ease;
+}
+.bento-card:hover .icon-shell {
+  transform: scale(1.08) rotate(-4deg);
+  background-color: #00C878;
+  color: #FFFFFF;
+}
+
+/* Shimmer sweep for comparator transitions */
+@keyframes shimmerSweep {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.shimmer-overlay {
+  background: linear-gradient(90deg, rgba(246,248,247,0.4) 25%, rgba(0,200,120,0.14) 50%, rgba(246,248,247,0.4) 75%);
+  background-size: 200% 100%;
+  animation: shimmerSweep 0.6s ease-in-out infinite;
+}
+
+/* Pulsing emerald status indicator */
+@keyframes emeraldPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(0, 200, 120, 0.55); }
+  50% { box-shadow: 0 0 0 8px rgba(0, 200, 120, 0); }
+}
+.emerald-pulse {
+  animation: emeraldPulse 2.1s infinite;
+}
+
+/* Animated Checkmark in Order Confirmation Modal */
+@keyframes checkPop {
+  0% { transform: scale(0.5); opacity: 0; }
+  65% { transform: scale(1.12); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.check-pop {
+  animation: checkPop 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Cart Badge Bounce */
+@keyframes badgeBump {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.28); }
+  100% { transform: scale(1); }
+}
+.badge-bump {
+  animation: badgeBump 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Scrollbar Utility */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Three.js Canvas Stage */
+#hero-3d-stage {
+  touch-action: pan-y;
+  cursor: grab;
+}
+#hero-3d-stage:active { cursor: grabbing; }
+#hero-3d-canvas { display: block; width: 100%; height: 100%; }
+
+/* Bar Chart Smooth Fill */
+.bar-fill {
+  transition: width 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Slide-Over Drawer & Modal Transitions */
+.drawer-backdrop, .modal-backdrop { transition: opacity 0.28s ease; }
+.drawer-panel { transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1); }
+.modal-panel { transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease; }
+
+/* Toast Notification */
+.toast-enter { transform: translate(-50%, 0); opacity: 1; }
+.toast-exit { transform: translate(-50%, 18px); opacity: 0; pointer-events: none; }
+
+/* Emerald Accessibility Focus Ring (Strictly No Blue) */
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid #00C878;
+  outline-offset: 2px;
+}
+
+/* Custom Toggle Switch Styling */
+.fm-switch input:checked + .fm-switch-track {
+  background-color: #00C878;
+}
+.fm-switch input:checked + .fm-switch-track .fm-switch-thumb {
+  transform: translateX(22px);
+}
+
+/* Product Card Thumbnail Container */
+.product-thumb-wrap {
+  background: linear-gradient(135deg, #FFFFFF 0%, #F6F8F7 65%, #EBFBF4 100%);
+}
+
+/* Clean Print Stylesheet — Prints Only the Confirmed Demo Receipt Neatly */
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+  #printable-invoice-area, #printable-invoice-area * {
+    visibility: visible !important;
+  }
+  #printable-invoice-area {
+    position: fixed !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    max-height: none !important;
+    overflow: visible !important;
+    box-shadow: none !important;
+    border: none !important;
+    padding: 16px !important;
+    background: #FFFFFF !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}

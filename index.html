@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAIR MED — Healthcare Without Disaster Pricing</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans (Display) & Inter (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    /* Strict Brand Palette: Pure White, Deep Black, Emerald Green, Neutral Greys — Zero Blue */
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            fm: {
+              white: '#FFFFFF',
+              black: '#111111',
+              ink: '#1E2321',
+              muted: '#555A57',
+              subtle: '#7D8580',
+              emerald: '#00C878',
+              emeraldDark: '#00A362',
+              emeraldDeep: '#007E4B',
+              emeraldSoft: '#EBFBF4',
+              emeraldBorder: '#B7EED7',
+              surface: '#F6F8F7',
+              surfaceAlt: '#EAEFEC',
+              border: '#E2E8E5',
+              danger: '#C93A3A',
+              dangerSoft: '#FDF2F2',
+            }
+          },
+          boxShadow: {
+            'card': '0 10px 30px -12px rgba(17, 17, 17, 0.06), 0 2px 8px -2px rgba(17, 17, 17, 0.03)',
+            'card-hover': '0 22px 44px -14px rgba(17, 17, 17, 0.10), 0 6px 18px -4px rgba(0, 200, 120, 0.14)',
+            'emerald-glow': '0 14px 36px -10px rgba(0, 200, 120, 0.30), 0 4px 12px -2px rgba(0, 200, 120, 0.16)',
+            'soft-xl': '0 25px 60px -15px rgba(17, 17, 17, 0.10)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Preserved FAIR MED Brand Stylesheet -->
+  <link rel="stylesheet" href="assets/css/styles.css" />
+
+  <!-- Three.js r128 CDN (Hero 3D Capsule) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- Supabase JS v2 CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="bg-fm-white text-fm-black selection:bg-fm-emerald/20 selection:text-fm-black pb-20 sm:pb-0">
+
+  <!-- ===================================================================== -->
+  <!-- 1. STICKY TRANSLUCENT GLASS NAVIGATION HEADER + LIVE CART BUTTON      -->
+  <!-- ===================================================================== -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-40 transition-all duration-300 bg-white/88 backdrop-blur-xl border-b border-fm-border/90">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20 gap-2 sm:gap-3">
+
+        <!-- Brand Logo -->
+        <a href="#top" class="flex items-center gap-2.5 sm:gap-3 group flex-shrink-0" aria-label="FAIR MED Home">
+          <div class="w-10 h-10 rounded-2xl bg-fm-black flex items-center justify-center shadow-sm group-hover:bg-fm-emerald transition-colors duration-300">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="6" stroke="#00C878" stroke-width="1.8" class="group-hover:stroke-white transition-colors" />
+              <path d="M12 7.5V16.5M7.5 12H16.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-display font-extrabold text-lg tracking-tight text-fm-black leading-none">
+              FAIR <span class="text-fm-emerald">MED</span>
+            </span>
+            <span data-i18n="brand_subtitle" class="text-[10px] font-semibold uppercase tracking-[0.14em] text-fm-muted mt-0.5 hidden sm:block">
+              Zero Disaster Pricing
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-1" aria-label="Primary Navigation">
+          <a href="#explore" data-i18n="nav_explore" class="px-3.5 py-2 text-sm font-semibold text-fm-ink hover:text-fm-emerald rounded-full hover:bg-fm-surface transition-colors">Explore</a>
+          <a href="#compare" data-i18n="nav_compare" class="px-3.5 py-2 text-sm font-semibold text-fm-ink hover:text-fm-emerald rounded-full hover:bg-fm-surface transition-colors">Compare</a>
+          <a href="#why-fair-med" data-i18n="nav_why" class="px-3.5 py-2 text-sm font-semibold text-fm-ink hover:text-fm-emerald rounded-full hover:bg-fm-surface transition-colors">Why Fair Med</a>
+          <a href="#billing" data-i18n="nav_billing" class="px-3.5 py-2 text-sm font-semibold text-fm-ink hover:text-fm-emerald rounded-full hover:bg-fm-surface transition-colors">Demo Checkout</a>
+          <a href="#orders" data-i18n="nav_orders" class="px-3.5 py-2 text-sm font-semibold text-fm-ink hover:text-fm-emerald rounded-full hover:bg-fm-surface transition-colors">My Orders</a>
+          <a href="admin.html" data-i18n="nav_admin" class="px-3.5 py-2 text-sm font-semibold text-fm-muted hover:text-fm-black rounded-full hover:bg-fm-surface transition-colors">Admin</a>
+        </nav>
+
+        <!-- Right Controls: Language Selector, Google Auth, Cart, Mobile Toggle -->
+        <div class="flex items-center gap-2">
+          <!-- English / Hindi Language Selector -->
+          <div class="inline-flex items-center rounded-xl border border-fm-border bg-fm-surface p-0.5" role="group" aria-label="Language Selector">
+            <button type="button" data-lang-btn="en" class="lang-btn px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-fm-black text-white transition-colors">EN</button>
+            <button type="button" data-lang-btn="hi" class="lang-btn px-2.5 py-1.5 rounded-lg text-[11px] font-bold text-fm-muted hover:text-fm-black transition-colors">हिं</button>
+          </div>
+
+          <!-- Optional Google Sign-In / Account Button -->
+          <button
+            id="auth-nav-btn"
+            type="button"
+            class="hidden sm:inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-fm-border bg-white hover:border-fm-emerald text-xs font-bold text-fm-ink transition-colors"
+            title="Optional Google Sign-In (Guest browsing always available)"
+          >
+            <span id="auth-nav-dot" class="w-2 h-2 rounded-full bg-fm-subtle"></span>
+            <span id="auth-nav-label" data-i18n="auth_signin">Google Sign In</span>
+          </button>
+
+          <!-- Interactive Header Cart Button -->
+          <button
+            id="header-cart-btn"
+            type="button"
+            class="relative inline-flex items-center gap-2.5 pl-3.5 pr-4 py-2.5 rounded-2xl bg-fm-black text-white hover:bg-fm-emerald transition-colors shadow-sm group"
+            aria-label="Open demo cart"
+          >
+            <div class="relative flex items-center justify-center">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="9" cy="21" r="1" />
+                <circle cx="20" cy="21" r="1" />
+                <path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6" />
+              </svg>
+              <span
+                id="header-cart-count"
+                class="absolute -top-2.5 -right-2.5 min-w-[20px] h-5 px-1 rounded-full bg-fm-emerald group-hover:bg-fm-black text-white text-[11px] font-extrabold flex items-center justify-center transition-colors"
+              >0</span>
+            </div>
+            <div class="hidden sm:flex flex-col items-start leading-tight pl-1 border-l border-white/15">
+              <span data-i18n="nav_cart" class="text-[10px] uppercase tracking-wider text-white/70 font-semibold">Cart</span>
+              <span id="header-cart-total" class="font-display font-bold text-xs text-white">₹0</span>
+            </div>
+          </button>
+
+          <!-- Mobile Hamburger -->
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            class="lg:hidden inline-flex items-center justify-center p-2.5 rounded-2xl border border-fm-border bg-white text-fm-black hover:border-fm-emerald transition-colors"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+          >
+            <svg id="menu-icon-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+            <svg id="menu-icon-close" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-drawer" class="hidden lg:hidden border-t border-fm-border bg-white/95 backdrop-blur-xl px-4 pt-3 pb-5 shadow-soft-xl">
+      <div class="flex flex-col gap-1">
+        <a href="#explore" data-i18n="nav_explore" class="mobile-nav-link px-4 py-3 rounded-2xl text-base font-semibold text-fm-black hover:bg-fm-surface hover:text-fm-emerald transition-colors">Explore</a>
+        <a href="#compare" data-i18n="nav_compare" class="mobile-nav-link px-4 py-3 rounded-2xl text-base font-semibold text-fm-black hover:bg-fm-surface hover:text-fm-emerald transition-colors">Compare</a>
+        <a href="#why-fair-med" data-i18n="nav_why" class="mobile-nav-link px-4 py-3 rounded-2xl text-base font-semibold text-fm-black hover:bg-fm-surface hover:text-fm-emerald transition-colors">Why Fair Med</a>
+        <a href="#billing" data-i18n="nav_billing" class="mobile-nav-link px-4 py-3 rounded-2xl text-base font-semibold text-fm-black hover:bg-fm-surface hover:text-fm-emerald transition-colors">Demo Checkout</a>
+        <a href="#orders" data-i18n="nav_orders" class="mobile-nav-link px-4 py-3 rounded-2xl text-base font-semibold text-fm-black hover:bg-fm-surface hover:text-fm-emerald transition-colors">My Orders</a>
+        <a href="admin.html" data-i18n="nav_admin" class="mobile-nav-link px-4 py-3 rounded-2xl text-base font-semibold text-fm-muted hover:bg-fm-surface hover:text-fm-black transition-colors">Admin Dashboard</a>
+        <button id="mobile-auth-btn" type="button" class="mt-2 px-4 py-3 rounded-2xl bg-fm-surface border border-fm-border text-left text-sm font-bold text-fm-black hover:border-fm-emerald transition-colors">
+          Google Sign In (Optional)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="pt-16 sm:pt-20">
+
+    <!-- LIVE ADMIN-CONTROLLED DISASTER MODE BANNER (Visible only when Active in Supabase) -->
+    <div id="global-disaster-banner" class="hidden bg-fm-black text-white border-b border-fm-emerald/40">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-fm-emerald emerald-pulse flex-shrink-0"></span>
+          <div>
+            <span class="font-extrabold uppercase tracking-wider text-fm-emerald">Disaster Mode Active</span>
+            <span class="mx-1.5 text-white/40">|</span>
+            <strong id="global-disaster-event" class="text-white"></strong>
+            <span id="global-disaster-location" class="text-white/75 ml-1"></span>
+          </div>
+        </div>
+        <div class="text-white/70 flex flex-wrap items-center gap-2">
+          <span>Source: <strong id="global-disaster-source" class="text-white"></strong></span>
+          <span>·</span>
+          <span id="global-disaster-time"></span>
+          <span class="px-2 py-0.5 rounded-full bg-fm-emerald/20 text-fm-emerald font-bold">₹0 Demo Delivery</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- HONEST DATABASE STATUS BANNER (Shown ONLY if Supabase is unreachable or schema not run yet) -->
+    <div id="db-status-banner" class="hidden bg-fm-surface border-b border-fm-border">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-fm-ink">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-fm-danger flex-shrink-0"></span>
+          <span id="db-status-message" class="font-semibold"></span>
+        </div>
+        <button id="db-retry-btn" type="button" class="px-3 py-1 rounded-lg bg-fm-black text-white font-bold hover:bg-fm-emerald transition-colors">
+          Retry Connection
+        </button>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- 2. CINEMATIC INTERACTIVE 3D HERO SECTION                            -->
+    <!-- =================================================================== -->
+    <section class="relative hero-grid-bg overflow-hidden border-b border-fm-border">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20 lg:pt-20 lg:pb-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+
+          <!-- Left Column: Copy, Instant Storefront Search, CTAs -->
+          <div class="lg:col-span-6 relative z-20">
+            <!-- Disaster-Resilient Guarantee Pill -->
+            <div class="reveal visible inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-fm-emeraldSoft border border-fm-emeraldBorder mb-6">
+              <span class="w-2.5 h-2.5 rounded-full bg-fm-emerald emerald-pulse flex-shrink-0"></span>
+              <span data-i18n="hero_pill" class="text-xs font-bold tracking-wider uppercase text-fm-ink">
+                0% Surge Pricing · Educational SDG 2026 Prototype
+              </span>
+            </div>
+
+            <!-- Main Headline -->
+            <h1 class="reveal visible font-display font-extrabold text-4xl sm:text-5xl lg:text-[3.5rem] xl:text-[3.85rem] leading-[1.06] tracking-[-0.03em] text-fm-black">
+              <span data-i18n="hero_title_1">Healthcare Without</span>
+              <span class="relative inline-block text-fm-emerald">
+                <span data-i18n="hero_title_2">Disaster Pricing.</span>
+                <svg class="absolute -bottom-2 left-0 w-full h-3 text-fm-emerald/35" viewBox="0 0 280 12" fill="none" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M2 9.5C75 2.5 205 2.5 278 9.5" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
+                </svg>
+              </span>
+            </h1>
+
+            <!-- Supporting Text -->
+            <p data-i18n="hero_desc" class="reveal visible mt-6 text-base sm:text-lg lg:text-xl text-fm-muted leading-relaxed max-w-xl">
+              Explore 50 transparent demo healthcare entries — compare pre-disaster reference prices and test interactive demo ordering for permitted first-aid &amp; medical supplies.
+            </p>
+
+            <!-- Hero Search Bar with Instant Autocomplete + Quick Action -->
+            <div class="reveal visible mt-8 relative max-w-xl" id="hero-search-wrapper">
+              <div class="relative flex items-center bg-white rounded-2xl border-2 border-fm-border focus-within:border-fm-emerald shadow-card transition-all duration-200 p-1.5">
+                <div class="pl-3.5 pr-2.5 text-fm-emerald flex-shrink-0">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7.5" />
+                    <path d="M20 20l-3.8-3.8" />
+                  </svg>
+                </div>
+                <input
+                  id="hero-search-input"
+                  type="text"
+                  autocomplete="off"
+                  data-i18n-placeholder="hero_search_ph"
+                  placeholder="Search 50 supplies & demo medicines (e.g., Gauze, Oximeter, Paracetamol)..."
+                  class="w-full py-3 pr-2 text-sm sm:text-base text-fm-black placeholder:text-fm-subtle bg-transparent border-0 focus:outline-none focus:ring-0"
+                  aria-label="Search catalogue"
+                />
+                <button
+                  id="hero-search-clear"
+                  type="button"
+                  class="hidden p-2 text-fm-subtle hover:text-fm-black rounded-xl transition-colors"
+                  aria-label="Clear search"
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
+                </button>
+                <button
+                  id="hero-search-go"
+                  type="button"
+                  data-i18n="hero_search_btn"
+                  class="px-4 sm:px-5 py-2.5 rounded-xl bg-fm-black text-white text-sm font-semibold hover:bg-fm-emerald transition-colors flex-shrink-0"
+                >
+                  Search
+                </button>
+              </div>
+
+              <!-- Live Autocomplete Dropdown -->
+              <div
+                id="hero-autocomplete"
+                class="hidden absolute left-0 right-0 top-full mt-2 bg-white rounded-2xl border border-fm-border shadow-soft-xl overflow-hidden z-30 max-h-96 overflow-y-auto"
+                role="listbox"
+                aria-label="Catalogue quick results"
+              ></div>
+            </div>
+
+            <!-- Hero CTAs -->
+            <div class="reveal visible mt-6 flex flex-wrap items-center gap-3.5">
+              <a
+                href="#explore"
+                class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-fm-emerald text-white font-semibold text-sm sm:text-base btn-emerald shadow-emerald-glow w-full sm:w-auto"
+              >
+                <span data-i18n="hero_cta_explore">Explore 50 Items</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14M13 5l7 7-7 7" />
+                </svg>
+              </a>
+              <a
+                href="#compare"
+                class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-white text-fm-black border-2 border-fm-black/15 font-semibold text-sm sm:text-base btn-dark-outline w-full sm:w-auto"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 20V10M12 20V4M6 20v-6" />
+                </svg>
+                <span data-i18n="hero_cta_compare">Compare Prices</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive Three.js 3D Medical Canvas (100% Preserved) -->
+          <div class="lg:col-span-6 relative z-10">
+            <div
+              id="hero-3d-stage"
+              class="relative w-full h-[360px] sm:h-[440px] lg:h-[520px] rounded-[28px] bg-gradient-to-br from-white via-[#F6FBF8] to-[#E7F8EF] border border-fm-border shadow-soft-xl overflow-hidden select-none"
+            >
+              <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_46%,rgba(0,200,120,0.16),transparent_64%)]"></div>
+              <canvas id="hero-3d-canvas" aria-label="Interactive 3D floating medical capsule and healthcare emblems"></canvas>
+
+              <div id="hero-3d-fallback" class="hidden absolute inset-0 flex flex-col items-center justify-center p-8 text-center">
+                <svg width="150" height="150" viewBox="0 0 160 160" fill="none" aria-hidden="true">
+                  <rect x="46" y="18" width="68" height="124" rx="34" transform="rotate(28 80 80)" fill="#FFFFFF" stroke="#00C878" stroke-width="4" />
+                  <path d="M62 42L116 70L98 106L44 78Z" fill="#00C878" opacity="0.9" />
+                </svg>
+                <p class="mt-3 text-sm font-medium text-fm-muted">FAIR MED 3D Capsule Visual</p>
+              </div>
+
+              <div class="pointer-events-none absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 backdrop-blur-md border border-fm-border shadow-sm">
+                  <span class="w-2 h-2 rounded-full bg-fm-emerald"></span>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-fm-black">Interactive 3D</span>
+                </div>
+                <div class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/88 backdrop-blur-md border border-fm-border text-[11px] font-medium text-fm-muted">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#00C878" stroke-width="2.2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4" /></svg>
+                  <span>Drag to rotate · Move pointer</span>
+                </div>
+              </div>
+
+              <div class="absolute bottom-4 inset-x-4 flex flex-wrap items-center justify-center sm:justify-between gap-2">
+                <div class="inline-flex items-center gap-1 p-1 rounded-2xl bg-white/92 backdrop-blur-md border border-fm-border shadow-card">
+                  <button type="button" data-cam-mode="orbit" class="cam-mode-btn px-3.5 py-2 rounded-xl text-xs font-semibold transition-all bg-fm-black text-white">Studio Orbit</button>
+                  <button type="button" data-cam-mode="focus" class="cam-mode-btn px-3.5 py-2 rounded-xl text-xs font-semibold transition-all text-fm-ink hover:bg-fm-surface">Capsule Focus</button>
+                  <button type="button" data-cam-mode="reset" class="cam-mode-btn px-3.5 py-2 rounded-xl text-xs font-semibold transition-all text-fm-ink hover:bg-fm-surface">Reset View</button>
+                </div>
+                <div class="hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-white/90 backdrop-blur-md border border-fm-border text-xs font-semibold text-fm-ink shadow-sm">
+                  <span class="w-2 h-2 rounded-full bg-fm-emerald"></span>
+                  <span id="hero-db-badge">Supabase Connected</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Animated Numeric Stats Strip (Dynamically synced with actual 50-item catalogue) -->
+        <div class="mt-12 lg:mt-16 grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
+          <!-- Stat 1: 50 Demo Catalogue Items -->
+          <div class="reveal bg-white rounded-[22px] p-5 sm:p-6 border border-fm-border shadow-card hover:border-fm-emerald/60 transition-colors">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-fm-muted">Catalogue</span>
+              <span class="w-8 h-8 rounded-xl bg-fm-emeraldSoft text-fm-emerald flex items-center justify-center">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="8" width="18" height="8" rx="4" transform="rotate(-35 12 12)" /><path d="M9.5 9.5l5 5" /></svg>
+              </span>
+            </div>
+            <div class="font-display font-extrabold text-3xl sm:text-4xl text-fm-black tracking-tight">
+              <span id="hero-catalog-total" class="stat-counter" data-target="50" data-suffix="">50</span>
+            </div>
+            <p data-i18n="stat_1_label" class="mt-1 text-xs sm:text-sm font-medium text-fm-muted">Demo Catalogue Items</p>
+          </div>
+
+          <!-- Stat 2: 0% Disaster Surge Pricing -->
+          <div class="reveal bg-white rounded-[22px] p-5 sm:p-6 border border-fm-border shadow-card hover:border-fm-emerald/60 transition-colors">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-fm-muted">Price Lock</span>
+              <span class="w-8 h-8 rounded-xl bg-fm-emeraldSoft text-fm-emerald flex items-center justify-center">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><path d="M9 12l2 2 4-4" /></svg>
+              </span>
+            </div>
+            <div class="font-display font-extrabold text-3xl sm:text-4xl text-fm-emerald tracking-tight">
+              <span class="stat-counter" data-target="0" data-suffix="%">0%</span>
+            </div>
+            <p data-i18n="stat_2_label" class="mt-1 text-xs sm:text-sm font-medium text-fm-muted">Disaster Surge Pricing</p>
+          </div>
+
+          <!-- Stat 3: Up to 45% Demo Savings -->
+          <div class="reveal bg-white rounded-[22px] p-5 sm:p-6 border border-fm-border shadow-card hover:border-fm-emerald/60 transition-colors">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-fm-muted">Value</span>
+              <span class="w-8 h-8 rounded-xl bg-fm-emeraldSoft text-fm-emerald flex items-center justify-center">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6" /></svg>
+              </span>
+            </div>
+            <div class="font-display font-extrabold text-3xl sm:text-4xl text-fm-black tracking-tight">
+              <span class="text-base sm:text-lg font-bold text-fm-muted mr-1">Up to</span>
+              <span id="hero-max-savings" class="stat-counter text-fm-emerald" data-target="45" data-suffix="%">45%</span>
+            </div>
+            <p data-i18n="stat_3_label" class="mt-1 text-xs sm:text-sm font-medium text-fm-muted">Demo Savings vs Benchmark</p>
+          </div>
+
+          <!-- Stat 4: 24/7 Disaster-Resilient Model -->
+          <div class="reveal bg-white rounded-[22px] p-5 sm:p-6 border border-fm-border shadow-card hover:border-fm-emerald/60 transition-colors">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-fm-muted">Model</span>
+              <span class="w-8 h-8 rounded-xl bg-fm-emeraldSoft text-fm-emerald flex items-center justify-center">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></svg>
+              </span>
+            </div>
+            <div class="font-display font-extrabold text-3xl sm:text-4xl text-fm-black tracking-tight">
+              <span class="stat-counter" data-target="24" data-suffix="/7">24/7</span>
+            </div>
+            <p data-i18n="stat_4_label" class="mt-1 text-xs sm:text-sm font-medium text-fm-muted">Disaster-Resilient Model</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 3. 50-ITEM DEMO STOREFRONT CATALOGUE (#explore)                     -->
+    <!-- =================================================================== -->
+    <section id="explore" class="py-16 sm:py-24 bg-fm-surface/75 border-b border-fm-border">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Section Header -->
+        <div class="reveal flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div class="max-w-2xl">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-fm-border text-xs font-bold uppercase tracking-wider text-fm-emerald mb-4">
+              <span class="w-1.5 h-1.5 rounded-full bg-fm-emerald"></span>
+              <span data-i18n="catalog_pill">Single-Source 50-Item Demo Catalogue</span>
+            </div>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-[2.6rem] tracking-tight text-fm-black leading-tight">
+              <span data-i18n="catalog_heading">Explore All 50 Healthcare &amp; First-Aid Items</span>
+            </h2>
+            <p data-i18n="catalog_desc" class="mt-3 text-base sm:text-lg text-fm-muted">
+              30 permitted first-aid &amp; healthcare supplies support interactive demo checkout. 20 medicine entries are strictly Demo-Only educational references (no medicine sales or prescriptions).
+            </p>
+          </div>
+
+          <div class="inline-flex items-center gap-3 px-4 py-3 rounded-2xl bg-white border border-fm-border shadow-sm self-start lg:self-auto">
+            <span class="w-9 h-9 rounded-xl bg-fm-emeraldSoft text-fm-emerald flex items-center justify-center flex-shrink-0">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><path d="M9 12l2 2 4-4" /></svg>
+            </span>
+            <div class="text-xs leading-snug">
+              <strong class="block text-fm-black font-bold">Educational Demo Data</strong>
+              <span class="text-fm-muted">Demo pricing &amp; stock are prototype values, not verified retail prices.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Search, Sort & Category Filter Toolbar -->
+        <div class="reveal bg-white rounded-[24px] p-4 sm:p-5 border border-fm-border shadow-card mb-8">
+          <div class="flex flex-col md:flex-row gap-3.5 items-stretch md:items-center justify-between">
+            <!-- Live Search -->
+            <div class="relative flex-1">
+              <svg class="w-5 h-5 text-fm-subtle absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="11" cy="11" r="7.5" /><path d="M20 20l-3.8-3.8" />
+              </svg>
+              <input
+                id="catalog-search"
+                type="text"
+                data-i18n-placeholder="catalog_search_ph"
+                placeholder="Search by item name, composition, SKU, or category..."
+                class="w-full pl-11 pr-10 py-3 rounded-2xl bg-fm-surface border border-fm-border text-sm text-fm-black placeholder:text-fm-subtle focus:bg-white focus:border-fm-emerald transition-colors"
+                aria-label="Filter catalogue items"
+              />
+              <button
+                id="catalog-search-clear"
+                type="button"
+                class="hidden absolute right-3 top-1/2 -translate-y-1/2 p-1.5 text-fm-subtle hover:text-fm-black rounded-lg"
+                aria-label="Clear filter"
+              >
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M6 6l12 12M18 6L6 18" /></svg>
+              </button>
+            </div>
+
+            <!-- Type Filter + Sort + Live Count -->
+            <div class="flex items-center gap-2.5 flex-wrap sm:flex-nowrap">
+              <select
+                id="catalog-type-filter"
+                class="px-3.5 py-3 rounded-2xl bg-fm-surface border border-fm-border text-xs sm:text-sm font-semibold text-fm-black focus:bg-white focus:border-fm-emerald cursor-pointer transition-colors"
+                aria-label="Filter by item type"
+              >
+                <option value="all">All 50 Entries</option>
+                <option value="supply">Orderable Demo Supplies (30)</option>
+                <option value="medicine_demo">Demo-Only Medicines (20)</option>
+              </select>
+
+              <div class="flex items-center gap-2 flex-1 sm:flex-initial">
+                <label for="catalog-sort" data-i18n="catalog_sort_label" class="text-xs font-semibold uppercase tracking-wider text-fm-muted whitespace-nowrap">Sort</label>
+                <select
+                  id="catalog-sort"
+                  class="w-full sm:w-auto px-3.5 py-3 rounded-2xl bg-fm-surface border border-fm-border text-xs sm:text-sm font-semibold text-fm-black focus:bg-white focus:border-fm-emerald cursor-pointer transition-colors"
+                >
+                  <option value="featured">Featured (SKU)</option>
+                  <option value="price-asc">Demo Price: Low to High</option>
+                  <option value="price-desc">Demo Price: High to Low</option>
+                  <option value="savings-desc">Highest Demo Savings</option>
+                  <option value="name-asc">Name A–Z</option>
+                </select>
+              </div>
+              <div class="px-4 py-3 rounded-2xl bg-fm-emeraldSoft border border-fm-emeraldBorder text-xs font-bold text-fm-black whitespace-nowrap">
+                <span id="catalog-count" class="text-fm-emeraldDark">50</span> / <span id="catalog-total-count">50</span> <span data-i18n="catalog_items_suffix">Items</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Category Filter Pills -->
+          <div class="mt-4 pt-4 border-t border-fm-border/80 flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="category-pills" role="tablist" aria-label="Product categories"></div>
+        </div>
+
+        <!-- Loading State -->
+        <div id="catalog-loading" class="hidden py-14 text-center text-sm font-semibold text-fm-muted">
+          Loading 50 catalogue items from Supabase...
+        </div>
+
+        <!-- Storefront Grid -->
+        <div id="medicine-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+
+        <!-- Empty Search State -->
+        <div id="catalog-empty" class="hidden bg-white rounded-[24px] p-12 border border-fm-border text-center shadow-card">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-fm-surface text-fm-emerald flex items-center justify-center mb-4">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7.5" /><path d="M20 20l-3.8-3.8M8.5 11h5" /></svg>
+          </div>
+          <h3 data-i18n="catalog_empty_title" class="font-display font-bold text-xl text-fm-black">No matching items found</h3>
+          <p data-i18n="catalog_empty_desc" class="mt-2 text-sm text-fm-muted max-w-md mx-auto">Try searching with another keyword, category, or reset your active filters.</p>
+          <button id="reset-catalog-btn" type="button" data-i18n="catalog_reset_btn" class="mt-5 px-6 py-3 rounded-2xl bg-fm-black text-white text-sm font-semibold hover:bg-fm-emerald transition-colors">
+            Reset All Filters
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 4. INTERACTIVE PRICE COMPARISON SECTION (#compare)                  -->
+    <!-- =================================================================== -->
+    <section id="compare" class="py-16 sm:py-24 bg-white border-b border-fm-border">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Section Header -->
+        <div class="reveal flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div class="max-w-2xl">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-fm-emeraldSoft border border-fm-emeraldBorder text-xs font-bold uppercase tracking-wider text-fm-emeraldDark mb-4">
+              <span class="w-1.5 h-1.5 rounded-full bg-fm-emerald"></span>
+              <span data-i18n="compare_pill">Live Market Price Transparency (Demo)</span>
+            </div>
+            <h2 data-i18n="compare_heading" class="font-display font-extrabold text-3xl sm:text-4xl lg:text-[2.6rem] tracking-tight text-fm-black leading-tight">
+              Compare Pre-Disaster &amp; Market Prices Side by Side
+            </h2>
+            <p data-i18n="compare_desc" class="mt-3 text-base sm:text-lg text-fm-muted">
+              Select any of the 50 items to compare FAIR MED pre-disaster locked demo pricing against benchmark retail channels.
+            </p>
+          </div>
+        </div>
+
+        <!-- Selector Console -->
+        <div class="reveal bg-fm-surface rounded-[26px] p-5 sm:p-7 border border-fm-border mb-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+            <div class="lg:col-span-5">
+              <label for="compare-select" data-i18n="compare_choose_label" class="block text-xs font-bold uppercase tracking-wider text-fm-muted mb-2">
+                Choose Item to Compare (50 Entries)
+              </label>
+              <div class="relative">
+                <select
+                  id="compare-select"
+                  class="w-full appearance-none pl-4 pr-11 py-3.5 rounded-2xl bg-white border-2 border-fm-border font-display font-bold text-sm sm:text-base text-fm-black focus:border-fm-emerald shadow-sm cursor-pointer transition-colors"
+                ></select>
+                <svg class="w-5 h-5 text-fm-emerald absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 9l6 6 6-6" />
+                </svg>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7">
+              <span data-i18n="compare_quick_label" class="block text-xs font-bold uppercase tracking-wider text-fm-muted mb-2">
+                Quick-Select Items
+              </span>
+              <div id="compare-quick-chips" class="flex flex-wrap gap-2"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Comparison Results Stage -->
+        <div id="compare-stage" class="relative">
+          <div id="compare-shimmer" class="hidden absolute inset-0 z-20 rounded-[26px] shimmer-overlay backdrop-blur-[2px] pointer-events-none"></div>
+          <div id="compare-summary" class="reveal bg-fm-black text-white rounded-[26px] p-6 sm:p-8 mb-6 shadow-soft-xl"></div>
+          <div id="compare-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8"></div>
+
+          <div class="reveal bg-white rounded-[26px] p-6 sm:p-8 border border-fm-border shadow-card">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+              <div>
+                <h3 class="font-display font-bold text-lg sm:text-xl text-fm-black">Demo Price Comparison Visual Breakdown</h3>
+                <p class="text-xs sm:text-sm text-fm-muted">Illustrative per-pack demo figures in ₹ INR (educational prototype benchmarks).</p>
+              </div>
+              <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-fm-emeraldDark bg-fm-emeraldSoft border border-fm-emeraldBorder px-3 py-1.5 rounded-full self-start sm:self-auto">
+                <span class="w-2 h-2 rounded-full bg-fm-emerald"></span>
+                Emerald = Pre-Disaster Reference Price
+              </span>
+            </div>
+            <div id="compare-chart" class="space-y-4"></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 5. WHY CHOOSE FAIR MED? (ADMIN-CONTROLLED DISASTER SPOTLIGHT)       -->
+    <!-- =================================================================== -->
+    <section id="why-fair-med" class="py-16 sm:py-24 bg-fm-surface/75 border-b border-fm-border">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="reveal text-center max-w-3xl mx-auto mb-12">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-fm-border text-xs font-bold uppercase tracking-wider text-fm-emerald mb-4">
+            <span class="w-1.5 h-1.5 rounded-full bg-fm-emerald"></span>
+            <span data-i18n="why_pill">Our Healthcare Promise</span>
+          </div>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-[2.75rem] tracking-tight text-fm-black leading-tight">
+            <span data-i18n="why_heading_1">Why Choose</span> <span class="text-fm-emerald">FAIR MED</span>?
+          </h2>
+          <p data-i18n="why_desc" class="mt-4 text-base sm:text-lg text-fm-muted leading-relaxed">
+            Built for the SDG Innovation Challenge 2026 to demonstrate how transparent pre-disaster price records protect families from price gouging during emergencies.
+          </p>
+        </div>
+
+        <!-- SPOTLIGHT CARD: ADMIN-CONTROLLED DISASTER MODE STATUS (READ-ONLY FOR CUSTOMERS) -->
+        <div class="reveal relative overflow-hidden rounded-[28px] bg-fm-black text-white p-7 sm:p-10 lg:p-12 mb-6 shadow-soft-xl border border-fm-emerald/40">
+          <div class="pointer-events-none absolute -top-24 -right-24 w-80 h-80 rounded-full bg-fm-emerald/20 blur-3xl"></div>
+          <div class="pointer-events-none absolute -bottom-24 -left-16 w-72 h-72 rounded-full bg-fm-emerald/10 blur-3xl"></div>
+
+          <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7">
+              <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-fm-emerald/20 border border-fm-emerald/50 text-fm-emerald text-xs font-extrabold uppercase tracking-wider mb-5">
+                <span class="w-2 h-2 rounded-full bg-fm-emerald emerald-pulse"></span>
+                <span data-i18n="disaster_card_badge">Admin-Controlled Disaster Mode</span>
+              </div>
+              <h3 data-i18n="disaster_card_title" class="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl tracking-tight text-white leading-tight">
+                Guaranteed Fair Pricing Even in Natural Disasters
+              </h3>
+              <p class="mt-4 text-sm sm:text-base lg:text-lg text-white/80 leading-relaxed max-w-2xl">
+                Unlike arbitrary customer toggles, FAIR MED locks <strong class="text-white">Disaster Mode strictly behind verified Administrator controls</strong> with recorded event name, affected location, verification source, and timestamp — ensuring zero surge pricing against pre-disaster price records.
+              </p>
+
+              <div class="mt-6 flex flex-wrap gap-3">
+                <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/10 border border-white/15 text-xs sm:text-sm font-semibold text-white">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00C878" stroke-width="2.4"><path d="M20 6L9 17l-5-5" /></svg>
+                  Pre-Disaster Price Records in Database
+                </span>
+                <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/10 border border-white/15 text-xs sm:text-sm font-semibold text-white">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00C878" stroke-width="2.4"><path d="M20 6L9 17l-5-5" /></svg>
+                  Admin-Only Activation (RLS Protected)
+                </span>
+                <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/10 border border-white/15 text-xs sm:text-sm font-semibold text-white">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00C878" stroke-width="2.4"><path d="M20 6L9 17l-5-5" /></svg>
+                  Transparent Verification Source Log
+                </span>
+              </div>
+            </div>
+
+            <!-- Right Panel: Live Read-Only Disaster Verification Card -->
+            <div class="lg:col-span-5">
+              <div id="spotlight-disaster-box" class="w-full p-5 sm:p-6 rounded-2xl bg-white/[0.06] border border-white/15 backdrop-blur-sm space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-fm-emerald">Live System Status</span>
+                  <span id="spotlight-disaster-pill" class="px-2.5 py-1 rounded-full bg-white/15 text-white text-[11px] font-extrabold">INACTIVE</span>
+                </div>
+                <p id="spotlight-disaster-summary" data-i18n="disaster_status_inactive" class="text-xs sm:text-sm text-white/80 leading-relaxed">
+                  Disaster Mode is currently INACTIVE (Standard Demo Mode). Only verified administrators can activate Disaster Mode with official verification details.
+                </p>
+                <div id="spotlight-disaster-meta" class="hidden pt-3 border-t border-white/15 space-y-1.5 text-xs text-white/80">
+                  <div><strong class="text-white">Event:</strong> <span id="spot-meta-event"></span></div>
+                  <div><strong class="text-white">Affected Location:</strong> <span id="spot-meta-location"></span></div>
+                  <div><strong class="text-white">Verification Source:</strong> <span id="spot-meta-source"></span></div>
+                  <div><strong class="text-white">Verified At:</strong> <span id="spot-meta-time"></span></div>
+                </div>
+                <div class="pt-2">
+                  <a href="admin.html" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-fm-emerald text-fm-black font-extrabold text-xs sm:text-sm hover:bg-white transition-colors">
+                    <span>Manage in Admin Dashboard</span>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6 Additional Value Bento Cards (Preserved) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+          <div class="reveal bento-card bg-white rounded-[24px] p-7 border border-fm-border shadow-card flex flex-col justify-between">
+            <div>
+              <div class="icon-shell w-12 h-12 rounded-2xl bg-fm-emeraldSoft text-fm-emerald flex items-center justify-center mb-5">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M18 20V10M12 20V4M6 20v-6" /></svg>
+              </div>
+              <h3 class="font-display font-bold text-xl text-fm-black">Transparent Price Comparison</h3>
+              <p class="mt-2.5 text-sm text-fm-muted leading-relaxed">Compare pre-disaster reference prices against benchmark pharmacy channels side by side across all 50 items.</p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-fm-border/70 flex items-center justify-between text-xs font-semibold text-fm-emeraldDark"><span>Single Source of Truth</span><span>02</span></div>
+          </div>
+
+          <div class="reveal bento-card bg-white rounded-[24px] p-7 border border-fm-border shadow-card flex flex-col justify-between">
+            <div>
+              <div class="icon-shell w-12 h-12 rounded-2xl bg-fm-emeraldSoft text-fm-emerald flex items-center justify-center mb-5">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="11" cy="11" r="7" /><path d="M21 21l-4.35-4.35M11 8v6M8 11h6" /></svg>
+              </div>
+              <h3 class="font-display font-bold text-xl text-fm-black">Fast Bilingual Discovery</h3>
+              <p class="mt-2.5 text-sm text-fm-muted leading-relaxed">Search by name, SKU, or category in English or Hindi with instant autocomplete and responsive category filters.</p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-fm-border/70 flex items-center justify-between text-xs font-semibold text-fm-emeraldDark"><span>English &amp; हिन्दी</span><span>03</span></div>
+          </div>
+
+          <div class="reveal bento-card bg-white rounded-[24px] p-7 border border-fm-border shadow-card flex flex-col justify-between">
+            <div>
+              <div class="icon-shell w-12 h-12 rounded-2xl bg-fm-emeraldSoft text-fm-emerald flex items-center justify-center mb-5">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><path d="M9 12l2 2 4-4" /></svg>
+              </div>
+              <h3 class="font-display font-bold text-xl text-fm-black">Responsible Educational Safety</h3>
+              <p class="mt-2.5 text-sm text-fm-muted leading-relaxed">Medicine reference entries are clearly labeled Demo-Only; interactive checkout is strictly limited to non-medicine first-aid supplies.</p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-fm-border/70 flex items-center justify-between text-xs font-semibold text-fm-emeraldDark"><span>Zero Fake Prescriptions</span><span>04</span></div>
+          </div>
+
+          <div class="reveal bento-card bg-white rounded-[24px] p-7 border border-fm-border shadow-card flex flex-col justify-between">
+            <div>
+              <div class="icon-shell w-12 h-12 rounded-2xl bg-fm-emeraldSoft text-fm-emerald flex items-center justify-center mb-5">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><ellipse cx="12" cy="5" rx="9" ry="3" /><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" /><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" /></svg>
+              </div>
+              <h3 class="font-display font-bold text-xl text-fm-black">Real Supabase Persistence</h3>
+              <p class="mt-2.5 text-sm text-fm-muted leading-relaxed">Products, demo stock counts, orders, and disaster settings are backed by PostgreSQL with Row Level Security.</p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-fm-border/70 flex items-center justify-between text-xs font-semibold text-fm-emeraldDark"><span>RLS Protected</span><span>05</span></div>
+          </div>
+
+          <div class="reveal bento-card bg-white rounded-[24px] p-7 border border-fm-border shadow-card flex flex-col justify-between">
+            <div>
+              <div class="icon-shell w-12 h-12 rounded-2xl bg-fm-emeraldSoft text-fm-emerald flex items-center justify-center mb-5">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" /><path d="M14 2v6h6M9 13h6M9 17h4" /></svg>
+              </div>
+              <h3 class="font-display font-bold text-xl text-fm-black">Live Order Workflow</h3>
+              <p class="mt-2.5 text-sm text-fm-muted leading-relaxed">Track every demo order from Confirmed → Processing → Dispatched → Delivered with printable receipts and admin email alerts.</p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-fm-border/70 flex items-center justify-between text-xs font-semibold text-fm-emeraldDark"><span>Server-Side Resend</span><span>06</span></div>
+          </div>
+
+          <div class="reveal bento-card bg-white rounded-[24px] p-7 border border-fm-border shadow-card flex flex-col justify-between">
+            <div>
+              <div class="icon-shell w-12 h-12 rounded-2xl bg-fm-emeraldSoft text-fm-emerald flex items-center justify-center mb-5">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="5" y="2" width="14" height="20" rx="3" /><path d="M12 18h.01" /></svg>
+              </div>
+              <h3 class="font-display font-bold text-xl text-fm-black">Built for Every Device</h3>
+              <p class="mt-2.5 text-sm text-fm-muted leading-relaxed">High-contrast legibility, generous touch targets, and responsive layouts across mobile, tablet, and desktop screens.</p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-fm-border/70 flex items-center justify-between text-xs font-semibold text-fm-emeraldDark"><span>Mobile-Ready</span><span>07</span></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 6. DEDICATED ON-PAGE DEMO CHECKOUT SECTION (#billing)               -->
+    <!-- =================================================================== -->
+    <section id="billing" class="py-16 sm:py-24 bg-white border-b border-fm-border">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="reveal flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div class="max-w-2xl">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-fm-emeraldSoft border border-fm-emeraldBorder text-xs font-bold uppercase tracking-wider text-fm-emeraldDark mb-4">
+              <span class="w-1.5 h-1.5 rounded-full bg-fm-emerald"></span>
+              <span data-i18n="billing_pill">Interactive Prototype Checkout (Non-Medicine Supplies Only)</span>
+            </div>
+            <h2 data-i18n="billing_heading" class="font-display font-extrabold text-3xl sm:text-4xl lg:text-[2.6rem] tracking-tight text-fm-black leading-tight">
+              Demo Cart, Delivery Address &amp; Order Confirmation
+            </h2>
+            <p data-i18n="billing_desc" class="mt-3 text-base sm:text-lg text-fm-muted">
+              Test the end-to-end database-backed demo checkout using permitted first-aid &amp; healthcare supplies. Educational prototype only — no real payment or real delivery occurs.
+            </p>
+          </div>
+          <div class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-fm-surface border border-fm-border text-xs font-semibold text-fm-ink self-start lg:self-auto">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00C878" stroke-width="2.3"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><path d="M9 12l2 2 4-4" /></svg>
+            <span>No Real Payment · Educational Demo Only</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-8 items-start">
+
+          <!-- LEFT COLUMN (7 cols) -->
+          <div class="lg:col-span-7 space-y-6">
+
+            <!-- A. Editable Order Items Card -->
+            <div class="reveal bg-white rounded-[26px] p-5 sm:p-7 border border-fm-border shadow-card">
+              <div class="flex items-center justify-between gap-3 pb-4 border-b border-fm-border mb-5">
+                <div class="flex items-center gap-3">
+                  <span class="w-8 h-8 rounded-xl bg-fm-black text-white font-display font-bold text-sm flex items-center justify-center">1</span>
+                  <div>
+                    <h3 data-i18n="billing_step1_title" class="font-display font-bold text-lg text-fm-black">Your Permitted Demo Supplies</h3>
+                    <p id="billing-cart-subtitle" class="text-xs text-fm-muted">Adjust quantities or add permitted first-aid supplies</p>
+                  </div>
+                </div>
+                <button id="billing-clear-cart-btn" type="button" class="hidden text-xs font-semibold text-fm-muted hover:text-fm-danger transition-colors px-3 py-1.5 rounded-xl hover:bg-fm-dangerSoft">
+                  Clear Cart
+                </button>
+              </div>
+              <div id="billing-cart-list"></div>
+            </div>
+
+            <!-- B. Read-Only Admin-Controlled Disaster Mode Status Card (NO Customer Toggle) -->
+            <div id="checkout-disaster-card" class="reveal rounded-[26px] p-5 sm:p-6 border-2 border-fm-border bg-fm-surface/70 transition-all duration-300">
+              <div class="flex items-start gap-3.5">
+                <div id="checkout-disaster-icon" class="w-11 h-11 rounded-2xl bg-fm-emeraldSoft text-fm-emerald flex items-center justify-center flex-shrink-0">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><path d="M12 8v8M8 12h8" /></svg>
+                </div>
+                <div class="flex-1">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h3 class="font-display font-bold text-base sm:text-lg text-fm-black">Admin-Controlled Disaster Mode</h3>
+                    <span id="checkout-disaster-pill" class="px-2.5 py-0.5 rounded-full bg-fm-surface border border-fm-border text-fm-muted text-[10px] font-extrabold uppercase tracking-wider">Inactive</span>
+                  </div>
+                  <p id="checkout-disaster-desc" class="mt-1 text-xs sm:text-sm text-fm-muted leading-relaxed">
+                    Disaster Mode can only be activated by an authenticated FAIR MED administrator with verified event details. When active, demo delivery fee is automatically set to ₹0 and pre-disaster prices are enforced.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- C. Prototype Delivery Address Form -->
+            <div class="reveal bg-white rounded-[26px] p-5 sm:p-7 border border-fm-border shadow-card">
+              <div class="flex items-center gap-3 pb-4 border-b border-fm-border mb-5">
+                <span class="w-8 h-8 rounded-xl bg-fm-black text-white font-display font-bold text-sm flex items-center justify-center">2</span>
+                <div>
+                  <h3 data-i18n="billing_step2_title" class="font-display font-bold text-lg text-fm-black">Prototype Delivery Address</h3>
+                  <p class="text-xs text-fm-muted">Saved to Supabase for educational demo tracking — no real physical shipment occurs</p>
+                </div>
+              </div>
+
+              <form id="checkout-form" novalidate class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="cust-name" class="block text-xs font-bold uppercase tracking-wider text-fm-muted mb-1.5">Full Name *</label>
+                    <input id="cust-name" type="text" placeholder="e.g., Aarav Sharma" class="w-full px-4 py-3 rounded-2xl bg-fm-surface border border-fm-border text-sm text-fm-black placeholder:text-fm-subtle focus:bg-white focus:border-fm-emerald transition-colors" />
+                    <p id="err-cust-name" class="hidden mt-1 text-xs font-semibold text-fm-danger"></p>
+                  </div>
+
+                  <div>
+                    <label for="cust-phone" class="block text-xs font-bold uppercase tracking-wider text-fm-muted mb-1.5">Mobile Number *</label>
+                    <input id="cust-phone" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" class="w-full px-4 py-3 rounded-2xl bg-fm-surface border border-fm-border text-sm text-fm-black placeholder:text-fm-subtle focus:bg-white focus:border-fm-emerald transition-colors" />
+                    <p id="err-cust-phone" class="hidden mt-1 text-xs font-semibold text-fm-danger"></p>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="cust-address" class="block text-xs font-bold uppercase tracking-wider text-fm-muted mb-1.5">Demo Delivery Address *</label>
+                  <input id="cust-address" type="text" placeholder="House / Flat No., Street, Landmark (Demo)" class="w-full px-4 py-3 rounded-2xl bg-fm-surface border border-fm-border text-sm text-fm-black placeholder:text-fm-subtle focus:bg-white focus:border-fm-emerald transition-colors" />
+                  <p id="err-cust-address" class="hidden mt-1 text-xs font-semibold text-fm-danger"></p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="cust-city" class="block text-xs font-bold uppercase tracking-wider text-fm-muted mb-1.5">City *</label>
+                    <input id="cust-city" type="text" placeholder="e.g., Jamshedpur" class="w-full px-4 py-3 rounded-2xl bg-fm-surface border border-fm-border text-sm text-fm-black placeholder:text-fm-subtle focus:bg-white focus:border-fm-emerald transition-colors" />
+                    <p id="err-cust-city" class="hidden mt-1 text-xs font-semibold text-fm-danger"></p>
+                  </div>
+
+                  <div>
+                    <label for="cust-pin" class="block text-xs font-bold uppercase tracking-wider text-fm-muted mb-1.5">PIN Code *</label>
+                    <input id="cust-pin" type="text" inputmode="numeric" maxlength="6" placeholder="6-digit PIN code" class="w-full px-4 py-3 rounded-2xl bg-fm-surface border border-fm-border text-sm text-fm-black placeholder:text-fm-subtle focus:bg-white focus:border-fm-emerald transition-colors" />
+                    <p id="err-cust-pin" class="hidden mt-1 text-xs font-semibold text-fm-danger"></p>
+                  </div>
+                </div>
+              </form>
+            </div>
+
+            <!-- D. Transparent Educational Prototype Notice (Replaces fake payment / Rx upload) -->
+            <div class="reveal bg-fm-emeraldSoft/60 rounded-[26px] p-5 sm:p-6 border border-fm-emeraldBorder">
+              <div class="flex items-start gap-3.5">
+                <span class="w-9 h-9 rounded-xl bg-fm-emerald text-white flex items-center justify-center flex-shrink-0 font-display font-extrabold text-sm">3</span>
+                <div>
+                  <h3 data-i18n="billing_step3_title" class="font-display font-bold text-base text-fm-black">Educational Prototype Notice</h3>
+                  <p class="mt-1 text-xs sm:text-sm text-fm-ink leading-relaxed">
+                    Submitting this form creates a <strong>demo order record in Supabase</strong>, atomically updates demo stock for permitted first-aid supplies, and triggers a server-side admin notification email. <strong>No real payment is charged, no medicine is dispensed, and no physical delivery will occur.</strong>
+                  </p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- RIGHT COLUMN (5 cols): STICKY LIVE ITEMIZED DEMO RECEIPT CARD -->
+          <div class="lg:col-span-5 lg:sticky lg:top-24">
+            <div class="reveal bg-white rounded-[28px] border-2 border-fm-black/10 shadow-soft-xl overflow-hidden">
+              <div class="bg-fm-black text-white px-6 py-5 flex items-center justify-between gap-3">
+                <div>
+                  <span class="block text-[10px] font-bold uppercase tracking-[0.16em] text-fm-emerald">FAIR MED Live Demo Receipt</span>
+                  <h3 id="live-invoice-ref" class="font-display font-extrabold text-lg text-white mt-0.5">Educational Prototype</h3>
+                </div>
+                <div class="text-right">
+                  <span class="block text-[10px] uppercase tracking-wider text-white/60">Date</span>
+                  <span id="live-invoice-date" class="text-xs font-semibold text-white"></span>
+                </div>
+              </div>
+
+              <div class="p-6 space-y-5">
+                <div id="invoice-disaster-badge" class="hidden px-3.5 py-2.5 rounded-2xl bg-fm-emeraldSoft border border-fm-emerald flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-fm-emerald emerald-pulse"></span>
+                    <span class="text-xs font-extrabold text-fm-emeraldDeep">Admin Disaster Mode Active</span>
+                  </div>
+                  <span class="text-[11px] font-bold text-fm-emeraldDark">₹0 Fee</span>
+                </div>
+
+                <div>
+                  <div class="grid grid-cols-12 text-[11px] font-bold uppercase tracking-wider text-fm-muted pb-2 border-b border-fm-border">
+                    <span class="col-span-6">Demo Supply</span>
+                    <span class="col-span-2 text-center">Qty</span>
+                    <span class="col-span-2 text-right">Rate</span>
+                    <span class="col-span-2 text-right">Amt</span>
+                  </div>
+                  <div id="invoice-line-items" class="divide-y divide-fm-border/60 max-h-56 overflow-y-auto py-1"></div>
+                </div>
+
+                <!-- Promo Code Section -->
+                <div class="p-4 rounded-2xl bg-fm-surface border border-fm-border">
+                  <div class="flex items-center justify-between mb-2">
+                    <label for="promo-input" class="text-xs font-bold uppercase tracking-wider text-fm-ink">Demo Promo Code</label>
+                    <button id="promo-remove-btn" type="button" class="hidden text-[11px] font-bold text-fm-danger hover:underline">Remove</button>
+                  </div>
+                  <div class="flex gap-2">
+                    <input id="promo-input" type="text" placeholder="Enter FAIR10 or RELIEF" class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-white border border-fm-border text-xs sm:text-sm font-semibold uppercase text-fm-black placeholder:normal-case placeholder:font-normal placeholder:text-fm-subtle focus:border-fm-emerald" />
+                    <button id="promo-apply-btn" type="button" class="px-4 py-2.5 rounded-xl bg-fm-black text-white text-xs font-bold hover:bg-fm-emerald transition-colors flex-shrink-0">Apply</button>
+                  </div>
+                  <div class="mt-2.5 flex flex-wrap items-center gap-2">
+                    <button type="button" data-quick-promo="FAIR10" class="px-2.5 py-1 rounded-lg bg-white border border-fm-emeraldBorder text-[11px] font-bold text-fm-emeraldDark hover:bg-fm-emerald hover:text-white transition-colors">FAIR10 · 10% OFF</button>
+                    <button type="button" data-quick-promo="RELIEF" class="px-2.5 py-1 rounded-lg bg-white border border-fm-emeraldBorder text-[11px] font-bold text-fm-emeraldDark hover:bg-fm-emerald hover:text-white transition-colors">RELIEF · ₹50 OFF</button>
+                  </div>
+                  <p id="promo-feedback" class="hidden mt-2 text-xs font-semibold"></p>
+                </div>
+
+                <!-- Complete Bill Breakdown -->
+                <div class="space-y-2.5 text-sm pt-1">
+                  <div class="flex items-center justify-between text-fm-muted"><span>Benchmark MRP (Demo)</span><span id="bill-mrp" class="font-semibold text-fm-ink">₹0.00</span></div>
+                  <div class="flex items-center justify-between text-fm-emeraldDark font-semibold"><span>Fair Med Demo Savings</span><span id="bill-fm-savings">-₹0.00</span></div>
+                  <div id="bill-promo-row" class="hidden items-center justify-between text-fm-emeraldDark font-semibold"><span id="bill-promo-label">Promo Discount</span><span id="bill-promo-amount">-₹0.00</span></div>
+                  <div class="flex items-center justify-between text-fm-ink pt-2 border-t border-fm-border/70"><span>Demo Subtotal</span><span id="bill-subtotal" class="font-semibold">₹0.00</span></div>
+                  <div class="flex items-center justify-between text-fm-muted"><span>Demo GST (5%)</span><span id="bill-gst" class="font-semibold text-fm-ink">₹0.00</span></div>
+                  <div class="flex items-center justify-between text-fm-muted"><span>Demo Delivery Fee</span><span id="bill-delivery" class="font-semibold text-fm-ink">₹0.00</span></div>
+
+                  <div class="pt-3.5 mt-2 border-t-2 border-fm-black/10 flex items-baseline justify-between">
+                    <div>
+                      <span class="block font-display font-extrabold text-base text-fm-black">Demo Total (Simulated)</span>
+                      <span class="text-[11px] text-fm-muted">No real charge occurs</span>
+                    </div>
+                    <span id="bill-grand-total" class="font-display font-extrabold text-2xl sm:text-3xl text-fm-black tracking-tight">₹0.00</span>
+                  </div>
+
+                  <div id="bill-savings-banner" class="hidden px-3.5 py-2.5 rounded-2xl bg-fm-emeraldSoft border border-fm-emeraldBorder text-center text-xs font-bold text-fm-emeraldDeep"></div>
+                </div>
+
+                <p id="checkout-global-error" class="hidden p-3 rounded-xl bg-fm-dangerSoft text-fm-danger text-xs font-semibold"></p>
+
+                <button
+                  id="confirm-order-btn"
+                  type="button"
+                  class="w-full py-4 px-6 rounded-2xl bg-fm-emerald text-white font-display font-extrabold text-sm sm:text-base btn-emerald shadow-emerald-glow flex items-center justify-center gap-2.5 disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  <span id="confirm-order-btn-text" data-i18n="billing_confirm_btn">Place Demo Order &amp; Save to Database</span>
+                  <svg id="confirm-order-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 7. CUSTOMER ORDER TRACKING & AUTHENTICATED ORDER HISTORY (#orders)  -->
+    <!-- =================================================================== -->
+    <section id="orders" class="py-16 sm:py-24 bg-fm-surface/75">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="reveal flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div class="max-w-2xl">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-fm-border text-xs font-bold uppercase tracking-wider text-fm-emerald mb-4">
+              <span class="w-1.5 h-1.5 rounded-full bg-fm-emerald"></span>
+              <span data-i18n="orders_pill">Database-Backed Order Tracking</span>
+            </div>
+            <h2 data-i18n="orders_heading" class="font-display font-extrabold text-3xl sm:text-4xl tracking-tight text-fm-black leading-tight">
+              Track Demo Order &amp; Customer History
+            </h2>
+            <p data-i18n="orders_desc" class="mt-3 text-base text-fm-muted">
+              Sign in with Google to view your saved demo order history, or look up any demo order using its Order ID and phone number.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Guest Order Status Lookup -->
+          <div class="reveal lg:col-span-5 bg-white rounded-[26px] p-6 border border-fm-border shadow-card">
+            <h3 class="font-display font-bold text-lg text-fm-black mb-1">Look Up Any Demo Order</h3>
+            <p class="text-xs text-fm-muted mb-4">Enter your Demo Order Code and 10-digit phone number to check live database status.</p>
+            <form id="order-lookup-form" class="space-y-3">
+              <div>
+                <label for="lookup-code" class="block text-[11px] font-bold uppercase tracking-wider text-fm-muted mb-1">Order Code</label>
+                <input id="lookup-code" type="text" placeholder="e.g., FM-DEMO-A1B2C3D4" class="w-full px-4 py-3 rounded-xl bg-fm-surface border border-fm-border text-sm font-semibold uppercase text-fm-black focus:bg-white focus:border-fm-emerald" />
+              </div>
+              <div>
+                <label for="lookup-phone" class="block text-[11px] font-bold uppercase tracking-wider text-fm-muted mb-1">10-Digit Phone Number</label>
+                <input id="lookup-phone" type="tel" maxlength="10" placeholder="9876543210" class="w-full px-4 py-3 rounded-xl bg-fm-surface border border-fm-border text-sm text-fm-black focus:bg-white focus:border-fm-emerald" />
+              </div>
+              <button type="submit" class="w-full py-3 rounded-xl bg-fm-black text-white text-sm font-bold hover:bg-fm-emerald transition-colors">
+                Check Live Order Status
+              </button>
+            </form>
+            <div id="order-lookup-result" class="mt-4"></div>
+          </div>
+
+          <!-- Authenticated Customer Order History -->
+          <div class="reveal lg:col-span-7 bg-white rounded-[26px] p-6 border border-fm-border shadow-card">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-fm-border mb-4">
+              <div>
+                <h3 class="font-display font-bold text-lg text-fm-black">Your Saved Demo Order History</h3>
+                <p id="history-auth-sub" class="text-xs text-fm-muted">Sign in with Google to view orders tied to your account.</p>
+              </div>
+              <button id="history-auth-btn" type="button" class="px-4 py-2 rounded-xl bg-fm-emerald text-white text-xs font-bold hover:bg-fm-emeraldDark transition-colors">
+                Sign In with Google
+              </button>
+            </div>
+            <div id="customer-order-history">
+              <div class="py-10 text-center text-xs text-fm-muted">
+                You are currently browsing in Guest Mode. Sign in with Google to see your personal demo order history.
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- MINIMALIST FOOTER WITH EDUCATIONAL PROTOTYPE ADVISORY                 -->
+  <!-- ===================================================================== -->
+  <footer class="bg-fm-black text-white pt-14 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-white/10">
+        <div class="md:col-span-5">
+          <a href="#top" class="inline-flex items-center gap-3">
+            <div class="w-10 h-10 rounded-2xl bg-fm-emerald flex items-center justify-center">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="6" stroke="#111111" stroke-width="1.8" />
+                <path d="M12 7.5V16.5M7.5 12H16.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" />
+              </svg>
+            </div>
+            <div>
+              <span class="font-display font-extrabold text-xl tracking-tight text-white">FAIR <span class="text-fm-emerald">MED</span></span>
+              <span class="block text-[10px] uppercase tracking-[0.16em] text-white/60">Healthcare Without Disaster Pricing</span>
+            </div>
+          </a>
+          <p class="mt-4 text-sm text-white/70 max-w-sm leading-relaxed">
+            SDG Innovation Challenge 2026 prototype demonstrating transparent pre-disaster pricing and disaster-resilient access to essential healthcare supplies.
+          </p>
+        </div>
+
+        <div class="md:col-span-3">
+          <h4 class="font-display font-bold text-xs uppercase tracking-widest text-fm-emerald mb-4">Quick Links</h4>
+          <ul class="space-y-2.5 text-sm text-white/75">
+            <li><a href="#explore" class="hover:text-fm-emerald transition-colors">50-Item Catalogue</a></li>
+            <li><a href="#compare" class="hover:text-fm-emerald transition-colors">Compare Pre-Disaster Prices</a></li>
+            <li><a href="#billing" class="hover:text-fm-emerald transition-colors">Demo Checkout</a></li>
+            <li><a href="#orders" class="hover:text-fm-emerald transition-colors">Track Demo Orders</a></li>
+            <li><a href="admin.html" class="hover:text-fm-emerald transition-colors">Admin Dashboard</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-4">
+          <h4 data-i18n="footer_advisory_title" class="font-display font-bold text-xs uppercase tracking-widest text-fm-emerald mb-4">Educational Prototype Notice</h4>
+          <p data-i18n="footer_advisory_body" class="text-sm text-white/70 leading-relaxed">
+            FAIR MED is an educational prototype built for the SDG Innovation Challenge 2026. No real medicine purchases, prescription processing, payments, or real deliveries occur on this website.
+          </p>
+          <div class="mt-4 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 text-xs font-semibold text-fm-emerald">
+            <span class="w-2 h-2 rounded-full bg-fm-emerald"></span>
+            <span>SDG 3 · SDG 10 · SDG 11 · SDG 17</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/50">
+        <p>&copy; <span id="footer-year">2026</span> FAIR MED Prototype — SDG Innovation Challenge 2026.</p>
+        <p>Demo pricing &amp; stock values are illustrative only.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MOBILE STICKY BOTTOM CART SUMMARY BAR -->
+  <div id="mobile-cart-bar" class="hidden sm:hidden fixed bottom-0 inset-x-0 z-30 p-3 bg-white/95 backdrop-blur-xl border-t border-fm-border shadow-soft-xl">
+    <div class="flex items-center justify-between gap-3 bg-fm-black text-white rounded-2xl px-4 py-3">
+      <div>
+        <span id="mobile-bar-items" class="block text-xs font-bold text-fm-emerald">0 Items</span>
+        <span id="mobile-bar-total" class="font-display font-extrabold text-base text-white">₹0</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="mobile-bar-open-cart" type="button" class="px-3.5 py-2 rounded-xl bg-white/15 text-white text-xs font-bold">View Cart</button>
+        <a href="#billing" class="px-4 py-2 rounded-xl bg-fm-emerald text-fm-black text-xs font-extrabold">Checkout →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE-OVER SHOPPING CART DRAWER -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-label="Demo Cart">
+    <div id="cart-drawer-backdrop" class="drawer-backdrop absolute inset-0 bg-fm-black/55 backdrop-blur-sm opacity-0"></div>
+    <div id="cart-drawer-panel" class="drawer-panel absolute top-0 right-0 bottom-0 w-full max-w-md bg-white shadow-soft-xl translate-x-full flex flex-col">
+      <div class="px-6 py-5 border-b border-fm-border flex items-center justify-between bg-white">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-fm-emeraldSoft text-fm-emerald flex items-center justify-center">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="9" cy="21" r="1" /><circle cx="20" cy="21" r="1" /><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6" /></svg>
+          </div>
+          <div>
+            <h3 class="font-display font-extrabold text-lg text-fm-black leading-none">Demo Cart</h3>
+            <span id="drawer-item-count" class="text-xs font-medium text-fm-muted">0 permitted supplies selected</span>
+          </div>
+        </div>
+        <button id="cart-drawer-close" type="button" class="p-2.5 rounded-xl bg-fm-surface hover:bg-fm-black hover:text-white text-fm-black transition-colors" aria-label="Close cart drawer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+      </div>
+      <div id="drawer-items-container" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+      <div id="drawer-footer" class="p-5 border-t border-fm-border bg-fm-surface/80 space-y-3">
+        <div class="flex items-center justify-between text-xs font-semibold text-fm-emeraldDark bg-fm-emeraldSoft border border-fm-emeraldBorder px-3.5 py-2 rounded-xl">
+          <span>Demo Savings vs Benchmark</span>
+          <span id="drawer-savings">₹0</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-sm font-semibold text-fm-muted">Demo Subtotal</span>
+          <span id="drawer-subtotal" class="font-display font-extrabold text-xl text-fm-black">₹0</span>
+        </div>
+        <button id="drawer-proceed-billing" type="button" class="w-full py-3.5 px-5 rounded-2xl bg-fm-emerald text-white font-display font-bold text-sm btn-emerald shadow-emerald-glow flex items-center justify-center gap-2">
+          <span>Proceed to Demo Checkout</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ITEM DETAILS MODAL -->
+  <div id="medicine-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modal-med-name">
+    <div id="modal-backdrop" class="modal-backdrop absolute inset-0 bg-fm-black/60 backdrop-blur-sm opacity-0"></div>
+    <div id="modal-panel" class="modal-panel relative w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-white rounded-[28px] border border-fm-border shadow-soft-xl opacity-0 translate-y-6 scale-95">
+      <div class="sticky top-0 z-10 flex items-start justify-between gap-4 px-6 sm:px-8 pt-6 pb-4 bg-white/95 backdrop-blur-md border-b border-fm-border">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span id="modal-category" class="px-3 py-1 rounded-full bg-fm-emeraldSoft border border-fm-emeraldBorder text-xs font-bold text-fm-emeraldDark"></span>
+            <span id="modal-type-badge" class="px-3 py-1 rounded-full text-xs font-bold"></span>
+            <span id="modal-stock-badge" class="px-3 py-1 rounded-full bg-fm-surface border border-fm-border text-xs font-semibold text-fm-emeraldDark"></span>
+          </div>
+          <h3 id="modal-med-name" class="font-display font-extrabold text-2xl sm:text-3xl text-fm-black tracking-tight"></h3>
+          <p id="modal-generic-name" class="text-sm font-medium text-fm-muted mt-0.5"></p>
+        </div>
+        <button id="modal-close-btn" type="button" class="p-2.5 rounded-2xl bg-fm-surface text-fm-black hover:bg-fm-black hover:text-white transition-colors flex-shrink-0" aria-label="Close details">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-6">
+        <div class="flex flex-col sm:flex-row gap-5 items-center p-4 sm:p-5 rounded-2xl bg-fm-surface border border-fm-border">
+          <img id="modal-image" src="" alt="" class="w-32 h-24 rounded-xl object-contain bg-white border border-fm-border p-1 flex-shrink-0" />
+          <div class="flex-1 w-full">
+            <span class="block text-xs font-bold uppercase tracking-wider text-fm-muted">FAIR MED Demo Reference Price</span>
+            <div class="flex items-baseline gap-2.5 mt-1">
+              <span id="modal-price" class="font-display font-extrabold text-3xl text-fm-black"></span>
+              <span id="modal-mrp" class="text-sm font-medium text-fm-subtle line-through"></span>
+              <span id="modal-off" class="px-2.5 py-0.5 rounded-full bg-fm-emerald text-white text-xs font-extrabold"></span>
+            </div>
+            <span id="modal-pre-disaster" class="block text-xs font-semibold text-fm-emeraldDark mt-1"></span>
+            <span id="modal-pack" class="block text-xs text-fm-muted mt-0.5"></span>
+          </div>
+          <div id="modal-cart-action" class="w-full sm:w-auto"></div>
+        </div>
+
+        <div>
+          <span class="block text-xs font-bold uppercase tracking-wider text-fm-muted mb-2.5">Variant / Pack Option</span>
+          <div id="modal-forms" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-fm-muted mb-2">Overview</h4>
+          <p id="modal-use" class="text-sm sm:text-base text-fm-ink leading-relaxed"></p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="p-4 rounded-2xl bg-fm-surface border border-fm-border">
+            <span class="block text-xs font-bold uppercase tracking-wider text-fm-muted mb-1.5">Storage Guidance</span>
+            <p id="modal-storage" class="text-xs sm:text-sm text-fm-ink leading-relaxed"></p>
+          </div>
+          <div class="p-4 rounded-2xl bg-fm-emeraldSoft/65 border border-fm-emeraldBorder">
+            <span class="block text-xs font-bold uppercase tracking-wider text-fm-emeraldDeep mb-1.5">Educational Prototype Note</span>
+            <p id="modal-safety" class="text-xs sm:text-sm text-fm-ink leading-relaxed"></p>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-2 border-t border-fm-border">
+          <button id="modal-open-compare" type="button" class="px-5 py-3 rounded-2xl border border-fm-border bg-white text-sm font-semibold text-fm-ink hover:border-fm-emerald hover:text-fm-emeraldDark transition-colors">
+            Compare Benchmark Prices
+          </button>
+          <button id="modal-go-billing" type="button" class="px-6 py-3 rounded-2xl bg-fm-black text-white text-sm font-semibold hover:bg-fm-emerald transition-colors">
+            Go to Demo Checkout →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DEMO ORDER CONFIRMATION & PRINTABLE RECEIPT MODAL -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6" role="dialog" aria-modal="true" aria-label="Demo Order Confirmation">
+    <div id="confirm-backdrop" class="modal-backdrop absolute inset-0 bg-fm-black/65 backdrop-blur-sm opacity-0"></div>
+    <div id="printable-invoice-area" class="modal-panel relative w-full max-w-2xl max-h-[92vh] overflow-y-auto bg-white rounded-[28px] border border-fm-border shadow-soft-xl opacity-0 translate-y-6 scale-95">
+      <div class="bg-fm-black text-white px-6 sm:px-8 py-7 text-center relative overflow-hidden">
+        <div class="check-pop w-16 h-16 mx-auto rounded-full bg-fm-emerald text-white flex items-center justify-center shadow-emerald-glow mb-4">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5" /></svg>
+        </div>
+        <span class="inline-block text-xs font-bold uppercase tracking-[0.16em] text-fm-emerald">Educational Prototype · Demo Order Saved</span>
+        <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-white mt-1">Demo Order Recorded in Supabase</h3>
+        <div class="mt-3 flex flex-wrap items-center justify-center gap-2 text-xs">
+          <span id="conf-order-id" class="px-3 py-1 rounded-full bg-white/10 font-bold text-white"></span>
+          <span id="conf-status-badge" class="px-3 py-1 rounded-full bg-fm-emerald text-fm-black font-extrabold">Status: Confirmed</span>
+        </div>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-5">
+        <!-- Honest Email Notification Status Banner -->
+        <div id="conf-email-status" class="p-3.5 rounded-2xl border text-xs font-semibold"></div>
+
+        <div class="p-3.5 rounded-2xl bg-fm-surface border border-fm-border text-xs text-fm-muted">
+          <strong class="text-fm-black">Prototype Disclaimer:</strong> This is an educational demo order for non-medicine supplies. No real payment has been charged and no physical delivery will occur.
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm">
+          <div class="p-4 rounded-2xl bg-fm-surface border border-fm-border">
+            <span class="block text-[10px] font-bold uppercase tracking-wider text-fm-muted mb-1">Demo Recipient</span>
+            <p id="conf-customer-name" class="font-bold text-fm-black"></p>
+            <p id="conf-customer-phone" class="text-fm-muted mt-0.5"></p>
+            <p id="conf-customer-address" class="text-fm-muted mt-1 leading-snug"></p>
+          </div>
+          <div class="p-4 rounded-2xl bg-fm-surface border border-fm-border">
+            <span class="block text-[10px] font-bold uppercase tracking-wider text-fm-muted mb-1">Order Summary</span>
+            <p class="text-fm-ink"><strong>Order Code:</strong> <span id="conf-invoice-no"></span></p>
+            <p class="text-fm-ink mt-1"><strong>Date:</strong> <span id="conf-date"></span></p>
+            <p class="text-fm-ink mt-1"><strong>Mode:</strong> <span id="conf-disaster-mode"></span></p>
+          </div>
+        </div>
+
+        <div class="border border-fm-border rounded-2xl overflow-hidden">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-fm-surface border-b border-fm-border text-[11px] uppercase tracking-wider text-fm-muted">
+                <th class="py-3 px-4 font-bold">Supply Item</th>
+                <th class="py-3 px-2 font-bold text-center">Qty</th>
+                <th class="py-3 px-3 font-bold text-right">Demo Rate</th>
+                <th class="py-3 px-4 font-bold text-right">Amount</th>
+              </tr>
+            </thead>
+            <tbody id="conf-items-tbody" class="divide-y divide-fm-border/70"></tbody>
+          </table>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-fm-surface border border-fm-border space-y-2 text-xs sm:text-sm">
+          <div class="flex justify-between text-fm-muted"><span>Demo Subtotal</span><span id="conf-subtotal" class="font-semibold text-fm-ink"></span></div>
+          <div id="conf-promo-row" class="hidden justify-between text-fm-emeraldDark font-semibold"><span id="conf-promo-label">Promo Discount</span><span id="conf-promo-amt"></span></div>
+          <div class="flex justify-between text-fm-muted"><span>Demo GST (5%)</span><span id="conf-gst" class="font-semibold text-fm-ink"></span></div>
+          <div class="flex justify-between text-fm-muted"><span>Demo Delivery Fee</span><span id="conf-delivery" class="font-semibold text-fm-ink"></span></div>
+          <div class="flex justify-between items-baseline pt-3 mt-2 border-t border-fm-border font-display font-extrabold text-lg sm:text-xl text-fm-black">
+            <span>Demo Total (No Real Charge)</span>
+            <span id="conf-grand-total"></span>
+          </div>
+        </div>
+
+        <div class="no-print flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-3 pt-2">
+          <button id="conf-print-btn" type="button" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl border-2 border-fm-black text-fm-black font-bold text-sm btn-dark-outline">
+            <span>Print / Save Demo Receipt</span>
+          </button>
+          <button id="conf-new-order-btn" type="button" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-fm-emerald text-white font-bold text-sm btn-emerald shadow-emerald-glow">
+            <span>Close &amp; Start New Demo</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sleek Black & Emerald Toast Notification -->
+  <div id="fm-toast" role="status" aria-live="polite" class="fixed bottom-20 sm:bottom-6 left-1/2 z-50 toast-exit transition-all duration-300 px-5 py-3 rounded-full bg-fm-black text-white text-xs sm:text-sm font-semibold shadow-soft-xl border border-fm-emerald/40 flex items-center gap-2.5 max-w-[92vw]">
+    <span class="w-2.5 h-2.5 rounded-full bg-fm-emerald flex-shrink-0"></span>
+    <span id="fm-toast-text">Updated</span>
+  </div>
+
+  <!-- Application Scripts -->
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/catalog-data.js"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/supabase-client.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
